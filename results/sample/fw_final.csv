@@ -1,0 +1,2 @@
+plan,iteration,wall_time_s,pricing_time_s,rmp_time_s,objective,lower_bound,total_columns,nonzero_columns
+0,999,12.6559,0.764668,2.29825,463.296,362.89,1000,1000

@@ -1,0 +1,20 @@
+case,structure,n_voxels,percent_in_model,config_name
+prostate,PTV-56,9491,100,PTV_56
+prostate,PTV-68,6770,100,PTV_68
+prostate,Rectum,1764,50,Rectum
+prostate,Bladder,11596,50,Bladder
+prostate,Rt. Femoral head,5974,20,Rt_femoral_head
+prostate,Lt. Femoral head,5957,20,Lt_femoral_head
+prostate,Body,690373,1.1,Body
+hn,PTV-56,2104,100,PTV56
+hn,PTV-63,22682,100,PTV63
+hn,PTV-70,5768,100,PTV70
+hn,Spinal cord,380,100,SPINAL_CORD
+hn,Brain stem,423,100,BRAIN_STEM
+hn,Lt. Parotid,434,100,PAROTID_LT
+hn,Rt. Parotid,612,100,PAROTID_RT
+hn,Cerebellum,2631,100,CEREBELLUM
+hn,Lips,140,100,LIPS
+hn,Larynx,139,100,LARYNX
+hn,Chiasma,37,100,CHIASMA
+hn,External,251893,1,External

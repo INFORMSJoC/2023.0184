@@ -1,0 +1,47 @@
+9 20 0.5 2 1715200
+25
+BRAIN_STEM_PRV 0 0    0    -1 0    0
+External       0 0.89 0.01 -1 0    0
+BRAIN_STEM     1 0.97 1    -1 0    1
+0 60 1 1
+CEREBELLUM     0 0.95 1    -1 0    1
+0 60 1 1
+CHIASMA        1 0.94 1    -1 0    1
+0 60 1 1
+CTV56          0 0    0    56 999  0
+CTV63          0 0    0    63 999  0
+GTV            0 0    0    70 999  0
+LARYNX         1 0.93 1    -1 0    1
+0 60 1 1
+LENS_LT        0 0    0    -1 0    0
+LENS_RT        0 0    0    -1 0    0
+LIPS           1 0.92 1    -1 0    1
+0 60 1 1
+OPTIC_NRV_LT   0 0    0    -1 0    0
+OPTIC_NRV_RT   0 0    0    -1 0    0
+PAROTID_LT     1 0.91 1    -1 0    1
+0 50 20 20
+PAROTID_RT     1 0.90 1    -1 0    1
+0 50 20 20
+PTV56          0 0.98 1    56 62   2
+1 56 95 95
+0 76.3 1 1
+PTV63          0 0.99 1    63 70   2
+1 63 95 95
+0 76.3 1 1
+PTV70          2 1.00 1    70 74.9 2
+1 70 95 95
+0 76.3 1 1
+SPINAL_CORD    1 0.96 1    -1 0    0
+SPINL_CRD_PRV  0 1.00 1    -1 0    1
+0 48 1 1
+TEMP_LOBE_LT   0 0    0    -1 0    0
+TEMP_LOBE_RT   0 0    0    -1 0    0
+TM_JOINT_LT    0 0    0    -1 0    0
+TM_JOINT_RT    0 0    0    -1 0    0
+%_nb_Treatment_Plans
+3
+%_planID_nbObjectives_wOARs_wPTV70_penaltyOverDose_penaltyUnderDose_penaltyOverDoseTumor
+1 2 0.001 0.999 10 15 5
+2 2 0.999 0.001 10 15 5
+3 2 0.5  0.5  10 15 5

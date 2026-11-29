@@ -1,0 +1,11 @@
+no,epsilon,phi0,algorithm,sharing,rho,n_nondominated,n_esn,n_apertures,max_gap,max_gap_percent
+1,10,-,Depth (AS),Shared,-,3,3,659,223.37,-
+2,10,-,Fixed-weight,Shared,-,3,3,743,211.42,-
+3,10,200,Breadth,Shared,0.25,8,7,974,181.34,415.6
+4,10,200,Breadth,Shared,0.5,11,9,1269,162.83,212.3
+5,10,200,Breadth,Shared,0.75,12,12,1812,103.53,66.76
+6,10,-,Depth (AS),Independent,-,3,3,659,223.37,-
+7,10,-,Fixed-weight,Independent,-,3,3,743,211.42,-
+8,10,200,Breadth,Independent,0.25,7,7,801,219.06,1160.9
+9,10,200,Breadth,Independent,0.5,6,6,715,199.19,316.2
+10,10,200,Breadth,Independent,0.75,10,8,917,166.29,189.9
