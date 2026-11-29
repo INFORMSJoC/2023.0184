@@ -40,7 +40,7 @@ public:
 	const unsigned short int get_arcLength() const { return arcLength; }
 	const unsigned short int get_itsNbThreads() const { return itsNbThreads; }
 
-	const unsigned short int get_argum_series() const { return argum_series; }
+	int get_argum_series() const { return argum_series; }
 
 
 	const bool get_flag_Agg_Generate() const {return flag_Agg_Generate;}
@@ -108,7 +108,7 @@ private:
 	unsigned short int itsStrategy; 	// legacy argument 3 (fixed at 0)
 
 	/* other */
-	unsigned short int	argum_series;			// series label (argument 6) used in output file names
+	int	argum_series;			// series label (argument 6) used in output file names
 	int probNum;							// algorithm (argument 5): 1 = CG-FW, 2 = CG-BCG, 3 = CG with CPLEX
 
 

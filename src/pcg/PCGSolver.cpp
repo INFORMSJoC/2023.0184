@@ -19,6 +19,7 @@ void PCGSolver::setInitialArguments(MyData & myData)
 	// (PCG strategy / epsilon) are also read by solve
 	{
 
+		itscaseIdx = myData.get_itscaseIdx();
 		argum1 = double (itscaseIdx);
 		argum2 = double (myData.get_parameter().get_itsStrategy());
 		argum3 = double (myData.get_parameter().get_arcLength());
@@ -49,8 +50,6 @@ void PCGSolver::setInitialArguments(MyData & myData)
 
 	myData.clearDVH();
 	myData.clear_AlgParam();
-
-	itscaseIdx = myData.get_itscaseIdx();
 
 	nbO = myData.get_nbObjects();
 }
@@ -345,7 +344,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 
 	// ---- Output files (Instance_<series>_<case>_..._*.log in PCG_RESULTS_DIR) ----
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_Iterations_solveBCG.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_Iterations_solveBCG.log", pcgResultsDir(),
 							argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -353,7 +352,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 							myData.get_its_PS_surf_strategy() ,  myData.get_itsEpsilon_PS(), myData.get_itsPhi_initial_PS(), myData.get_parameter().get_its_PS_PCG_reduceRatio());
 	ofstream IterationFile(logname, std::ofstream::out | std::ofstream::app);
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_IterationsCompTime_solveBCG.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_IterationsCompTime_solveBCG.log", pcgResultsDir(),
 					argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -363,7 +362,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 	if ( IterationCompTimeFile.is_open() )
 		IterationCompTimeFile << "Iter. # \t \t Pricing_Time \t BCG Time \t Iter Time (Sec) \t Cum Time (Sec) \t \t  Obj value \t \t  Iter Aperture Gen. \t nb Aperture Total \t nb NonZero Apertures \n " ;
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_IterationsCompTime_detail_BCG.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_IterationsCompTime_detail_BCG.log", pcgResultsDir(),
 				argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -373,7 +372,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 	if ( CompTimeDetailsFile.is_open() )
 		CompTimeDetailsFile << "CompTimeDetailsFile \n " ;
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_detail_BCG.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_detail_BCG.log", pcgResultsDir(),
 				argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -383,7 +382,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 	if ( PS_DetailsFile.is_open() )
 		PS_DetailsFile << "PS_DetailsFile \n \n" ;
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_total.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_total.log", pcgResultsDir(),
 				argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -393,7 +392,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 	if ( PS_total_File.is_open() )
 		PS_total_File << "PS_total_File \n \n" ;
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_total_extreme.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_total_extreme.log", pcgResultsDir(),
 				argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -403,7 +402,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 	if ( PS_total_Extreme_File.is_open() )
 		PS_total_Extreme_File << "PS_total_Extreme_File \n \n" ;
 
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_total_general.log", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_%d_%f_%f_%f_ParetoSurface_total_general.log", pcgResultsDir(),
 				argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
@@ -424,7 +423,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 	std::string str(buffer);
 
 	// run header and per-iteration details
-	sprintf(logname, "%s/Instance_%d_%d_%d_%d_%d_%d_Iterations_BCG.log", pcgResultsDir(), argum_series, itscaseIdx,
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_%d_%d_%d_Iterations_BCG.log", pcgResultsDir(), argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum(),
 							myData.get_parameter().get_itsStrategy(),
 							myData.get_parameter().get_arcLength(), myData.get_nbPlan());
@@ -432,7 +431,7 @@ bool PCGSolver::solve(MyData & myData, bool & Quality, vector < DVHobj > & point
 
 	// Per-iteration trace of the column-generation runs of the initial plans
 	// (used for Tables 2-3 / Appendix H: values at given time levels).
-	sprintf(logname, "%s/Instance_%d_%d_%d_trace.csv", pcgResultsDir(), argum_series, itscaseIdx,
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%d_%d_trace.csv", pcgResultsDir(), argum_series, itscaseIdx,
 							myData.get_parameter().get_probNum());
 	ofstream TraceFile(logname, std::ofstream::out | std::ofstream::trunc);
 	TraceFile << "plan,iteration,wall_time_s,pricing_time_s,rmp_time_s,objective,lower_bound,total_columns,nonzero_columns\n";

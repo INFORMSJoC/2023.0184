@@ -31,6 +31,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <cstdio>
+#include <cerrno>
 #include <map>
 #include <string>
 #include <vector>
@@ -38,6 +39,29 @@
 #include "PCGSolver.h"
 #include "ResultsDir.h"
 #include <sys/stat.h>
+
+// Parse a whole decimal integer in [lo, hi]; false on any other text.
+static bool parseIntInRange(const std::string & text, long lo, long hi, long & value)
+{
+	char * end = nullptr;
+	errno = 0;
+	value = std::strtol(text.c_str(), &end, 10);
+	return !text.empty() && *end == '\0' && errno == 0 && value >= lo && value <= hi;
+}
+
+// Number of treatment plans (weight vectors) of a configuration file: the integer that
+// follows the "%_nb_Treatment_Plans" token. Returns -1 if it cannot be found.
+static int countPlansInConfig(const std::string & file_name)
+{
+	std::ifstream fin(file_name);
+	std::string word;
+	while (fin >> word)
+		if (word == "%_nb_Treatment_Plans") {
+			int n = -1;
+			return (fin >> n) ? n : -1;
+		}
+	return -1;
+}
 
 static void printUsage(const char * prog)
 {
@@ -86,6 +110,9 @@ static bool buildPositionalArgs(int argc, char ** argv, std::vector<std::string>
 	if (!algId)  { std::cerr << "--algorithm must be bcg, fw or cplex\n"; return false; }
 	if (sBase < 0) { std::cerr << "--strategy must be breadth, depth or fixed-weight\n"; return false; }
 	if (kBase < 0) { std::cerr << "--columns must be shared or independent\n"; return false; }
+	long n;
+	if (!parseIntInRange(opt["threads"], 1, 1024, n))  { std::cerr << "--threads must be an integer from 1 to 1024\n"; return false; }
+	if (!parseIntInRange(opt["series"], 0, 65535, n))  { std::cerr << "--series must be an integer from 0 to 65535\n"; return false; }
 
 	out = {argv[0], opt["data"], caseId, "0", "1", algId, opt["series"],
 	       std::to_string(kBase + sBase), opt["epsilon"], opt["phi0"], opt["rho"],
@@ -114,6 +141,13 @@ int main(int argcIn, char ** argvIn)
 	const int caseIdx = atoi(argv[2]);
 	if (caseIdx != 5 && caseIdx != 6) {
 		std::cerr << "case must be 5 (prostate) or 6 (head-and-neck)\n";
+		return 1;
+	}
+
+	// PCG / Fixed-Weight (several weight vectors) need CG-BCG: check before the (long) data reading
+	if (atoi(argv[5]) != 2 && countPlansInConfig(argv[11]) > 1) {
+		std::cerr << "PCG and Fixed-Weight use CG-BCG (--algorithm bcg). CG-FW and CPLEX solve "
+		             "one weight vector: use a configuration with a single weight vector." << std::endl;
 		return 1;
 	}
 
@@ -196,6 +230,8 @@ int main(int argcIn, char ** argvIn)
 		std::cout << "The problem is solved successfully! \n";
 		printf("Total Time = %.2f \n", tTotal);
 		std::cout << "*********************************** \n";
+		return 0;
 	}
-	return 0;
+	std::cerr << "\nThe run did not finish successfully (see the logs in " << pcgResultsDir() << ").\n";
+	return 1;
 }

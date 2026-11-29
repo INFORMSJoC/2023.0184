@@ -22,8 +22,8 @@ build/pcg --data <dir> --case <prostate|hn> --config <file> [options]
 | `--phi0` (φ⁰) | 200 | 200 | initial target distance of the breadth and Fixed-Weight strategies |
 | `--rho` (ρ) | 0.5 | 0.25, 0.5, 0.75 | target-distance reduction rate (Algorithm 1, line 8) |
 | `--time-limit` | 3600 | 3600 (PCG), 180 (Section 7.2) | wall-clock limit 𝒯_max in seconds |
-| `--threads` | 5 | 5 | OpenMP threads (data reading, pricing) |
-| `--series` | 8075 | 8075 | numeric label used in output file names |
+| `--threads` | 5 | 5 | OpenMP threads (data reading, pricing); an integer from 1 to 1024 |
+| `--series` | 8075 | 8075 | numeric label used in output file names; an integer from 0 to 65535 |
 | `--max-iterations` | 0 (no limit) | not used (the paper runs stop on time) | limit on the column-generation iterations over the whole run (all weight vectors together). A run stopped by this limit gives the same result on any computer and with any number of threads; used by `make sample` |
 
 With one weight vector the target distance is 0: column generation runs until one of the

@@ -29,7 +29,7 @@ Parameters::Parameters(int argc, char ** argv)
 	arcLength = atof(argv[4]); //12
 
 	probNum = atof(argv[5]);//13
-	argum_series = atof(argv[6]);//14
+	argum_series = atoi(argv[6]);//14
 
 
 	itsMaxRadPerFrac = 2;

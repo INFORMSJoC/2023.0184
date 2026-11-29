@@ -1506,7 +1506,7 @@ void BCG::setPlanObjective_CPLEX(int planID)
 // (voxelInvolved_*) and dense row -> sample index (voxelInvolved_v*_Z_dense).
 void BCG::registerSampledVoxels()
 {
-	char varName[35];
+	char varName[64];
 	int voxelIdx;
 	Tissue currTissue;
 	double tissLowThr, tissUpThr;
@@ -1609,7 +1609,7 @@ void BCG::registerSampledVoxels()
 #ifdef PCG_WITH_CPLEX
 void BCG::registerSampledVoxels_CPLEX()
 {
-	char 	varName[35];
+	char 	varName[64];
 	int 	voxelIdx;
 	Tissue 	currTissue;
 	double 	tissLowThr, tissUpThr;
@@ -1660,9 +1660,9 @@ void BCG::registerSampledVoxels_CPLEX()
 				/* set name */
 				if (itsSetNameFlag == 1){
 
-					sprintf(varName, "Vlow_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(),(long) (cmpVlow.getSize() - 1));
+					snprintf(varName, sizeof(varName), "Vlow_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(),(long) (cmpVlow.getSize() - 1));
 					cmpVlow[cmpVlow.getSize() - 1].setName(varName);
-					sprintf(varName, "mp_Con_Vlow_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmp_Con_Vlow_j.getSize() - 1));
+					snprintf(varName, sizeof(varName), "mp_Con_Vlow_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmp_Con_Vlow_j.getSize() - 1));
 					cmp_Con_Vlow_j[cmp_Con_Vlow_j.getSize() - 1].setName(varName);
 				}
 
@@ -1678,9 +1678,9 @@ void BCG::registerSampledVoxels_CPLEX()
 				/* set name */
 				if (itsSetNameFlag == 1)
 				{
-					sprintf(varName, "VuPTumor_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmpVuPTum.getSize() - 1));
+					snprintf(varName, sizeof(varName), "VuPTumor_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmpVuPTum.getSize() - 1));
 					cmpVuPTum[cmpVuPTum.getSize() - 1].setName(varName);
-					sprintf(varName, "mp_Con_VupTumor_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(),(long) (cmp_Con_VupTum_j.getSize() - 1));
+					snprintf(varName, sizeof(varName), "mp_Con_VupTumor_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(),(long) (cmp_Con_VupTum_j.getSize() - 1));
 					cmp_Con_VupTum_j[cmp_Con_VupTum_j.getSize() - 1].setName(varName);
 				}
 
@@ -1725,9 +1725,9 @@ void BCG::registerSampledVoxels_CPLEX()
 				/* set name */
 				if (itsSetNameFlag == 1)
 				{
-					sprintf(varName, "VuPnorm_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmpVuPNorm.getSize() - 1));
+					snprintf(varName, sizeof(varName), "VuPnorm_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmpVuPNorm.getSize() - 1));
 					cmpVuPNorm[cmpVuPNorm.getSize() - 1].setName(varName);
-					sprintf(varName, "mp_Con_VupNorm_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmp_Con_VupNorm_j.getSize() - 1));
+					snprintf(varName, sizeof(varName), "mp_Con_VupNorm_%d_%d_%ld", voxelIdx, currTissue.get_itsIndex(), (long) (cmp_Con_VupNorm_j.getSize() - 1));
 					cmp_Con_VupNorm_j[cmp_Con_VupNorm_j.getSize() - 1].setName(varName);
 				}
 
@@ -1784,7 +1784,7 @@ void BCG::registerSampledVoxels_CPLEX()
 // intensity 0: extends x, gamma and the dense matrices A, and stores it in the column pool.
 void BCG::addApertureColumn( vector < Aperture > & apertures, short int iter )
 {
-	char 	varName[35];
+	char 	varName[64];
 	int 	nbNewApertures = (int) apertures.size();  						// nb new apertures
 	double 	t1, t2, tTotal;	// to calculate local times
 	int 	tempInt;
@@ -1845,7 +1845,7 @@ void BCG::addApertureColumn_allVoxels( vector < Aperture > & apertures, short in
 #ifdef PCG_WITH_CPLEX
 void BCG::addApertureColumn_CPLEX( vector < Aperture > & apertures, short int iter )
 {
-	char 	varName[35];
+	char 	varName[64];
 	int 	nbNewApertures = (int) apertures.size();  	// nb new apertures
 	double 	t1, t2, tTotal;		// to calculate local times
 	int 	tempInt;
@@ -1918,7 +1918,7 @@ void BCG::addApertureColumn_CPLEX( vector < Aperture > & apertures, short int it
 
 		if (itsSetNameFlag == 1)
 		{
-			sprintf(varName, "gamma_%ld", (long) (cmpGamma.getSize() - 1));
+			snprintf(varName, sizeof(varName), "gamma_%ld", (long) (cmpGamma.getSize() - 1));
 			cmpGamma[cmpGamma.getSize() - 1].setName(varName);
 		}
 
@@ -3167,11 +3167,11 @@ double BCG::cplexStep(DualValues & dualValues1, bool dualGetFlag,
 	/* begin solving */
 	std::cout << "nbIteration = " << nbIteration << std::endl;
 
-	sprintf(logname, "%s/master_log//Instance_CPLEX_%d_%f_%f_%f_%f_%f_%f_%f_%f_master_log_%d.log", pcgResultsDir(), argum_series,
+	snprintf(logname, sizeof(logname), "%s/master_log//Instance_CPLEX_%d_%f_%f_%f_%f_%f_%f_%f_%f_master_log_%d.log", pcgResultsDir(), argum_series,
 					argum1, argum2, argum3, algorithmId, argum5, argum6, argum7, argum8, itsRun);
 
 	// print master model in the following destinations
-	sprintf(logname, "%s/Instance_CPLEX_%d_%f_%f_%f_%f_%f_%f_%f_%f_MasterModel_%d.lp", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_CPLEX_%d_%f_%f_%f_%f_%f_%f_%f_%f_MasterModel_%d.lp", pcgResultsDir(),
 	argum_series, argum1, argum2, argum3, algorithmId, argum5, argum6,argum7, argum8, itsRun);
 
 	/* cplex options */
@@ -4446,7 +4446,7 @@ void  BCG::print_results_MOCG_CPLEX(DualValues & dualValues1, bool dualGetFlag)
 
 	if (itsPrintResultsFalag == 1 )	{
 
-		sprintf(logname, "%s/mpResults//Instance_%d_%f_%f_%f_%f_%f_%f_%f_%f_mpResults_%d.txt", pcgResultsDir(),argum_series, argum1, argum2, argum3, algorithmId, argum5, argum6 ,argum7, argum8, itsRun);
+		snprintf(logname, sizeof(logname), "%s/mpResults//Instance_%d_%f_%f_%f_%f_%f_%f_%f_%f_mpResults_%d.txt", pcgResultsDir(),argum_series, argum1, argum2, argum3, algorithmId, argum5, argum6 ,argum7, argum8, itsRun);
 		ofstream resultsfile(logname);
 
 		if ( resultsfile.is_open() )
@@ -5013,7 +5013,7 @@ void BCG::writeVoxelSample(int iter)
 
 	std::cout << "myData.get_itscaseIdx() = "  << myData.get_itscaseIdx() << std::endl;
 
-	sprintf(logname, "%s/Instance_%d_%f_%f_%f_%f_%f_%f_%f_%f_AggVoxels_%d.txt", pcgResultsDir(),
+	snprintf(logname, sizeof(logname), "%s/Instance_%d_%f_%f_%f_%f_%f_%f_%f_%f_AggVoxels_%d.txt", pcgResultsDir(),
 					argum_series, argum1, argum2, argum3, algorithmId, argum5, argum6,argum7, argum8, iter);
 
 	std::cout << logname << std::endl;
@@ -5199,7 +5199,7 @@ void BCG::define_Con_sumGamma()
 	/* set name */
 	if (itsSetNameFlag == 1)
 	{
-		sprintf(varName, "cmp_Con_sumGamma");
+		snprintf(varName, sizeof(varName), "cmp_Con_sumGamma");
 		cmp_Con_sumGamma.setName(varName);
 	}
 }
@@ -5216,7 +5216,7 @@ void BCG::define_cplex_objective()
 	/* set name */
 	if (itsSetNameFlag == 1)
 	{
-		sprintf(objName, "cmp_objective");
+		snprintf(objName, sizeof(objName), "cmp_objective");
 		cmpObj.setName(objName);
 	}
 

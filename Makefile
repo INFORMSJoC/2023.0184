@@ -40,8 +40,8 @@ sample: build
 	scripts/run_sample.sh results/raw/sample $(THREADS)
 
 check:
-	@test -n "$(PROSTATE)" && python3 scripts/tools/check_config.py data/configs/prostate_pcg.txt $(PROSTATE) || true
-	@test -n "$(HN)" && python3 scripts/tools/check_config.py data/configs/hn_pcg.txt $(HN) || true
+	@if [ -n "$(PROSTATE)" ]; then python3 scripts/tools/check_config.py data/configs/prostate_pcg.txt $(PROSTATE); fi
+	@if [ -n "$(HN)" ]; then python3 scripts/tools/check_config.py data/configs/hn_pcg.txt $(HN); fi
 
 pcg-prostate: build
 	scripts/run_pcg.sh prostate $(PROSTATE) results/raw/prostate_pcg $(THREADS)

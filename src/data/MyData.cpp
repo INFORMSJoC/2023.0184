@@ -1,4 +1,5 @@
 #include "MyData.h"
+#include <stdexcept>
 
 // Reads the case index and the PCG arguments (strategy, epsilon, phi0, optional
 // configuration file) from the command line; the data are read by readMyData_MOCG.
@@ -120,8 +121,12 @@ void MyData::readMyData_MOCG(const std::string & folder_name)
 		file_name.append("/" + itsTissue[i].get_itsName() + "_VOILIST.mat");
 		myOutmat.clear();
 		ndir = readMat(file_name, myOutmat);
+		if (ndir < 1)
+			throw std::runtime_error("no variable in " + file_name);
 
-		for (int j = 0; j < myOutmat[0].mymrows; j++)
+		// voxel list may be stored as a column (Nx1) or a row (1xN) vector
+		const int nbListed = myOutmat[0].mymrows * myOutmat[0].myncols;
+		for (int j = 0; j < nbListed; j++)
 		{
 			voxIdx = int(myOutmat[0].mylist.at(j));
 			Z = (voxIdx - 1) / ( itsNbDimVoxels[0] * itsNbDimVoxels[1] );
@@ -164,6 +169,8 @@ void MyData::readMyData_MOCG(const std::string & folder_name)
 		myOutmat.clear();
 
 		ndir = readMat(file_name, myOutmat);
+		if (ndir < 6)	// variables 0, 3, 4 and 5 are read below
+			throw std::runtime_error(file_name + " has " + std::to_string(ndir) + " variables, expected at least 6");
 		itsSector[curr_sector].set_itsNbBeamlets(int(myOutmat[0].mylist.at(0)));			// 1. total number of beamlets
 
 		totalBeamlets += itsSector[curr_sector].get_itsNbBeamlets();
@@ -174,7 +181,7 @@ void MyData::readMyData_MOCG(const std::string & folder_name)
 			GrandDoseDepos_maxCol = itsSector[curr_sector].get_itsNbBeamlets();
 
 		if ( itsSector[curr_sector].get_itsNonZeroDoseDeposTotal() * 1.8 > GrandDoseDepos_reserve )
-			GrandDoseDepos_reserve = itsSector[curr_sector].get_itsNonZeroDoseDeposTotal();
+			GrandDoseDepos_reserve = int(itsSector[curr_sector].get_itsNonZeroDoseDeposTotal() * 1.8);
 
 		/* calculate X and Y - min and max  of the beam
 		useful for row and column characters of the beam. */
@@ -219,6 +226,8 @@ void MyData::readMyData_MOCG(const std::string & folder_name)
 	int nbThreads = parameter.get_itsNbThreads();
 	std::cout << "nbThreads = " << nbThreads << std::endl;
 
+	// exceptions cannot leave an OpenMP region: keep the first error and rethrow after the loop
+	std::string readError;
 	omp_set_num_threads( nbThreads );
 	#pragma omp parallel for
 	for (int curr_sector = 0; curr_sector < itsNbSectors; curr_sector++)	{
@@ -232,11 +241,18 @@ void MyData::readMyData_MOCG(const std::string & folder_name)
 		  "_Couch" + std::to_string((long long)itsSector[curr_sector].get_itsCouchAngle()) + "_D.mat";
 
 		// read sparse .mat matrix D
-		ndir = readSparseMat(file_name, std::size_t(itsSector[curr_sector].get_itsNonZeroDoseDeposTotal()), itsSector[curr_sector].get_pointerTopDoseDepos(),
-									    itsSector[curr_sector].get_pointerTopDoseDeposTotal());
-
-		itsSector[curr_sector].update_itsNonZeroDoseDepos();
+		try {
+			readSparseMat(file_name, std::size_t(itsSector[curr_sector].get_itsNonZeroDoseDeposTotal()), itsSector[curr_sector].get_pointerTopDoseDepos(),
+										    itsSector[curr_sector].get_pointerTopDoseDeposTotal());
+			itsSector[curr_sector].update_itsNonZeroDoseDepos();
+		}
+		catch (const std::exception & e) {
+			#pragma omp critical(readSparseMatError)
+			if (readError.empty()) readError = e.what();
+		}
 	}
+	if (!readError.empty())
+		throw std::runtime_error(readError);
 
 	std::cout << " begin calcul pGrandDoseDepos" << std::endl;
 
