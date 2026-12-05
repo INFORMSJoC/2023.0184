@@ -1,0 +1,23 @@
+9 20 1 7 3047040
+7
+Bladder          1 0.37 1 -1 0 2
+0 40 70 70
+0 65 50 50
+BODY             2 0.01 1 -1 0 0
+Lt_femoral_head  3 0.01 1 -1 0 1
+0 50 1 1
+PTV_56           4 0.1 1 56 74.8 1
+1 56 95 95
+PTV_68           5 0.49 1 68 74.8 2
+1 68 95 95
+0 74.8 1 1
+Rectum           6 0.01 1 -1 0 3
+0 30 80 80
+0 50 50 50
+0 65 25 25
+Rt_femoral_head  7 0.01 1 -1 0 1
+0 50 1 1
+%_nb_Treatment_Plans
+1
+%_planID_nbObjectives_weights_penaltyOverDose_penaltyUnderDose_penaltyOverDoseTumor
+1 7 0.37 0.01 0.01 0.1 0.49 0.01 0.01 1 150 10

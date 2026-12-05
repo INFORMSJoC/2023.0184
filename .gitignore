@@ -1,0 +1,14 @@
+*.out
+*.o
+*.exe
+
+# local / editor
+.idea/
+.DS_Store
+build/
+
+# paper sources kept locally, not part of the code archive
+MO_CG_IMRT_IJOC_*.zip
+MO_CG_IMRT_IJOC_*.pdf
+download.pdf
+results/raw/
